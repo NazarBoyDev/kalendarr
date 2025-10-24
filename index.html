@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Tez va chiroyli kalendar</title>
+  <style>
+    :root{
+      --bg:#f6f8fb; --card:#ffffff; --accent:#2563eb; --muted:#6b7280;
+    }
+    *{box-sizing:border-box}
+    body{font-family:Inter,ui-sans-serif,system-ui,Segoe UI,Arial; background:var(--bg); margin:0; padding:24px; color:#0f172a}
+    .wrap{max-width:980px;margin:0 auto}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+    .title{font-size:20px;font-weight:600}
+    .controls{display:flex;gap:8px;align-items:center}
+    button{background:var(--accent);color:#fff;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+    .secondary{background:#334155}
+    .card{background:var(--card);padding:18px;border-radius:12px;box-shadow:0 6px 20px rgba(2,6,23,0.06)}
+    .calendar{display:grid;grid-template-rows:auto 1fr;gap:10px}
+    .weekdays{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;color:var(--muted);font-weight:600}
+    .month-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+    .day{min-height:90px;padding:8px;border-radius:8px;background:#fbfdff;border:1px solid #f1f5f9;position:relative;overflow:hidden}
+    .day.other{opacity:0.35}
+    .day .num{font-weight:700;margin-bottom:6px}
+    .today{outline:2px solid #fde68a;border-radius:8px}
+    .events{font-size:13px;margin-top:6px;display:flex;flex-direction:column;gap:4px}
+    .event{background:#e6f2ff;padding:6px;border-radius:6px;font-size:12px;color:#023e8a}
+    .footer{margin-top:10px;color:var(--muted);font-size:13px;display:flex;justify-content:space-between;align-items:center}
+    /* modal */
+    .modal-bg{position:fixed;inset:0;background:rgba(2,6,23,0.45);display:none;align-items:center;justify-content:center;padding:20px}
+    .modal{background:white;padding:16px;border-radius:12px;max-width:480px;width:100%}
+    label{display:block;margin-top:8px;font-size:13px;color:var(--muted)}
+    input[type=text], textarea{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef5;margin-top:6px}
+    .row{display:flex;gap:8px;margin-top:12px}
+    @media (max-width:720px){
+      .day{min-height:80px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <div>
+        <div class="title">Kalendar</div>
+        <div style="color:var(--muted);font-size:13px">Oy-ko‘rinishi va kundalik tadbirlarni qo‘shing</div>
+      </div>
+      <div class="controls">
+        <button id="prev" class="secondary">&larr; Oldingi</button>
+        <button id="today">Bugun</button>
+        <button id="next" class="secondary">Keyingi &rarr;</button>
+      </div>
+    </div>
+
+    <div class="card calendar">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div id="monthLabel" style="font-weight:700;font-size:18px"></div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="addEvent">+ Yangi tadbir</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="weekdays" id="weekdays"></div>
+        <div class="month-grid" id="grid"></div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div>Mahalliy saqlash (localStorage) bilan ishlaydi</div>
+      <div style="color:var(--muted)">Yaratilgan tadbirlar brauzerda saqlanadi</div>
+    </div>
+  </div>
+
+  <!-- Modal for add/edit event -->
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h3 id="modalTitle">Yangi tadbir qo'shish</h3>
+      <label>Sana</label>
+      <input type="text" id="evtDate" readonly />
+      <label>Sarlavha</label>
+      <input type="text" id="evtTitle" placeholder="Masalan: Dars, uchrashuv..." />
+      <label>Tavsif (ixtiyoriy)</label>
+      <textarea id="evtDesc" rows="4" placeholder="Qo'shimcha izoh..."></textarea>
+      <div class="row" style="justify-content:flex-end">
+        <button id="deleteEvt" class="secondary" style="display:none">O'chirish</button>
+        <button id="cancel">Bekor qilish</button>
+        <button id="saveEvt">Saqlash</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
